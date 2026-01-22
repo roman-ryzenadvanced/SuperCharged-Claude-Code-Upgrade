@@ -22,13 +22,25 @@ cd SuperCharged-Claude-Code-Upgrade
 
 ### Windows Installation Options
 
-#### Option 1: WSL (Windows Subsystem for Linux) - **Recommended**
+#### Option 1: PowerShell Installer ⭐ **Native - Recommended**
 ```powershell
+# Download and run the native PowerShell installer
+irm https://github.rommark.dev/admin/SuperCharged-Claude-Code-Upgrade/raw/main/install-windows.ps1 | pwsh -ExecutionPolicy Bypass -
+
+# OR download and run manually
+Invoke-WebRequest -Uri "https://github.rommark.dev/admin/SuperCharged-Claude-Code-Upgrade/raw/main/install-windows.ps1" -OutFile "install-windows.ps1"
+pwsh -ExecutionPolicy Bypass -File install-windows.ps1
+
+# OR right-click install-windows.ps1 and select "Run with PowerShell"
+```
+
+#### Option 2: WSL (Windows Subsystem for Linux)
+```bash
 # Clone and run in WSL
 wsl bash -c "git clone https://github.rommark.dev/admin/SuperCharged-Claude-Code-Upgrade.git && cd SuperCharged-Claude-Code-Upgrade && ./supercharge.sh"
 ```
 
-#### Option 2: Git Bash
+#### Option 3: Git Bash
 ```bash
 # Clone the repository
 git clone https://github.rommark.dev/admin/SuperCharged-Claude-Code-Upgrade.git
@@ -38,20 +50,19 @@ cd SuperCharged-Claude-Code-Upgrade
 ./supercharge.sh
 ```
 
-#### Option 3: Manual Download
+#### Option 4: Manual Download
 ```powershell
 # 1. Download and extract the ZIP from:
 #    https://github.rommark.dev/admin/SuperCharged-Claude-Code-Upgrade/archive/refs/heads/main.zip
 
-# 2. Open WSL and navigate to extracted folder
-wsl
+# 2. Open PowerShell and navigate to extracted folder
+cd path\to\SuperCharged-Claude-Code-Upgrade
 
 # 3. Run the installer
-cd /path/to/SuperCharged-Claude-Code-Upgrade
-./supercharge.sh
+pwsh -ExecutionPolicy Bypass -File install-windows.ps1
 ```
 
-> **⚠️ Important:** The installer requires access to files in the repository (skills, agents, hooks, etc.). One-line curl installs won't work - you must clone the full repository first.
+> **📝 Note:** The PowerShell installer (Option 1) downloads everything automatically. For bash/WSL options, you must clone the repository first since the script needs access to local files.
 
 ---
 
