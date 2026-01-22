@@ -575,10 +575,12 @@ This project is built on the shoulders of giants. We gratefully acknowledge:
 
 ---
 
-🎨 **ui-ux-pro-max-skill**
+🎨 **[ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)**
 > Professional UI/UX design guidance
 
 *50+ styles, 97 color palettes, 57 font pairings across 9 tech stacks*
+
+[View on GitHub →](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)
 
 ---
 
