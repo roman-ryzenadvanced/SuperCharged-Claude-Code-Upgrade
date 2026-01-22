@@ -1,0 +1,37 @@
+{
+  "name": "auto-trigger-integration",
+  "description": "Automatically trigger plugins and skills based on task context",
+  "version": "1.0.0",
+  "triggers": {
+    "web_browsing": {
+      "keywords": ["browse", "search", "fetch", "scrape", "web", "url", "http"],
+      "skills": ["dev-browser", "agent-browse"],
+      "priority": "high"
+    },
+    "browser_automation": {
+      "keywords": ["test", "automate", "playwright", "screenshot", "click"],
+      "skills": ["playwright-skill"],
+      "priority": "high"
+    },
+    "planning": {
+      "keywords": ["plan", "design", "architecture", "redesign", "strategy"],
+      "skills": ["planning-with-files"],
+      "priority": "high"
+    },
+    "delegation": {
+      "keywords": ["delegate", "codex", "gpt", "external model"],
+      "plugins": ["claude-delegator"],
+      "priority": "medium"
+    },
+    "safety": {
+      "keywords": ["rm -rf", "delete", "destroy", "force", "clean"],
+      "plugins": ["claude-code-safety-net"],
+      "priority": "critical"
+    },
+    "monitoring": {
+      "keywords": ["status", "progress", "context", "monitor"],
+      "plugins": ["claude-hud"],
+      "priority": "low"
+    }
+  }
+}

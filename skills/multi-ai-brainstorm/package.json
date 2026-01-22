@@ -1,0 +1,19 @@
+{
+  "name": "multi-ai-brainstorm",
+  "version": "1.0.0",
+  "description": "Multi-AI brainstorming using Qwen coder-model. Collaborate with multiple specialized AI agents for expert-level ideation.",
+  "main": "brainstorm-orchestrator.js",
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  },
+  "keywords": [
+    "ai",
+    "brainstorm",
+    "multi-agent",
+    "qwen",
+    "ideation",
+    "collaboration"
+  ],
+  "author": "Roman | RyzenAdvanced",
+  "license": "ISC"
+}
