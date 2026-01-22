@@ -88,6 +88,9 @@ Z.AI provides GLM (General Language Model) models that can be used with Claude C
 - **glm-4.5-air** - Fast, efficient model (Haiku class)
 - **glm-4.7** - Powerful model (Sonnet/Opus class)
 
+> [!TIP]
+> **Grab 10% OFF Token for z.ai coding plan**: [https://z.ai/subscribe?ic=R0K78RJKNW](https://z.ai/subscribe?ic=R0K78RJKNW)
+
 ### Automated Installation
 
 ```bash

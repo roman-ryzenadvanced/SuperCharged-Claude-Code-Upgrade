@@ -80,6 +80,8 @@ print_banner() {
 EOF
     echo -e "${NC}"
     echo ""
+    echo -e "${MAGENTA}${BOLD}🎁 Grab 10% OFF Token for z.ai coding plan:${NC} ${YELLOW}https://z.ai/subscribe?ic=R0K78RJKNW${NC}"
+    echo ""
     echo -e "${CYAN}Official Documentation:${NC} https://docs.z.ai/devpack/tool/claude"
     echo ""
 }
@@ -146,6 +148,8 @@ get_zai_api_key() {
     echo -e "${CYAN}To use Claude Code with Z.AI's GLM models, you need an API key.${NC}"
     echo ""
     echo -e "${YELLOW}Get your API key from:${NC} https://docs.z.ai/devpack/tool/claude"
+    echo ""
+    echo -e "${MAGENTA}${BOLD}🎁 Grab 10% OFF Token for z.ai coding plan:${NC} ${YELLOW}https://z.ai/subscribe?ic=R0K78RJKNW${NC}"
     echo ""
     echo -e "${MAGENTA}Your API key format is: ${BOLD}your-api-key-here${NC}"
     echo ""
@@ -251,6 +255,9 @@ show_manual_instructions() {
     echo ""
     echo "  Visit: https://docs.z.ai/devpack/tool/claude"
     echo "  Sign up and get your API key"
+    echo ""
+    echo -e "${MAGENTA}${BOLD}🎁 Grab 10% OFF Token for z.ai coding plan:${NC}"
+    echo "  ${YELLOW}https://z.ai/subscribe?ic=R0K78RJKNW${NC}"
     echo ""
     echo -e "${GREEN}Step 3: Configure Z.AI API${NC}"
     echo "─────────────────────────────────────────────────────────────────"
