@@ -180,25 +180,44 @@ curl -fsSL https://github.rommark.dev/admin/SuperCharged-Claude-Code-Upgrade/raw
 ```
 
 ### install-claude-code.sh - Claude Code + Z.AI Installer
-Installs Claude Code and configures Z.AI GLM models.
+Installs Claude Code and configures Z.AI GLM models or Anthropic API.
+
+**New Features:**
+- 🔀 **Provider Switching** - Switch between Anthropic and Z.AI APIs
+- 🔑 **API Key Update** - Update existing API keys easily
+- 🧩 **Coding-Helper Addons** - Optional Z.AI coding-helper installation
 
 | Option | Description |
 |--------|-------------|
-| `--auto` (default) | Automated installation with API key prompt |
+| `--auto` (default) | Automated installation with provider selection |
 | `--manual` | Show manual installation steps only |
 | `--skip-install` | Skip Claude Code install, configure API only |
 
 **One-liners:**
 ```bash
-# Auto install with API prompt
+# Auto install with provider selection
 curl -fsSL https://github.rommark.dev/admin/SuperCharged-Claude-Code-Upgrade/raw/main/install-claude-code.sh | bash
 
 # Show manual instructions
 curl -fsSL https://github.rommark.dev/admin/SuperCharged-Claude-Code-Upgrade/raw/main/install-claude-code.sh | bash -s -- --manual
 
-# Configure API only
+# Configure API only (skip Claude Code install)
 curl -fsSL https://github.rommark.dev/admin/SuperCharged-Claude-Code-Upgrade/raw/main/install-claude-code.sh | bash -s -- --skip-install
 ```
+
+**Provider Switching:**
+If Claude Code is already installed, the script will:
+1. Detect your current API provider (Anthropic or Z.AI)
+2. Offer to switch between providers
+3. Allow you to update your API key
+4. Optionally install Z.AI coding-helper addons
+
+**Z.AI Coding-Helper Features:**
+- Interactive wizard for easy setup
+- Multi-tool management (Claude Code, OpenCode, etc.)
+- MCP service configuration
+- API key management for Global and China plans
+- Bilingual interface (English/Chinese)
 
 ---
 
