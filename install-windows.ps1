@@ -77,6 +77,16 @@ function Show-Banner {
 ╚═══════════════════════════════════════════════════════════════╝
 
 "@ -ForegroundColor Cyan
+
+    # Show warning about experimental status
+    Write-Host ""
+    Write-Host "⚠️  WARNING: This PowerShell installer is EXPERIMENTAL and may have bugs." -ForegroundColor Yellow
+    Write-Host "   For reliable installation, we recommend using WSL instead:" -ForegroundColor Yellow
+    Write-Host "   wsl bash -c 'git clone https://github.rommark.dev/admin/SuperCharged-Claude-Code-Upgrade.git && cd SuperCharged-Claude-Code-Upgrade && ./supercharge.sh'" -ForegroundColor White
+    Write-Host ""
+    Write-Host "   Press Ctrl+C to exit and use WSL, or press Enter to continue..." -ForegroundColor Cyan
+    Read-Host
+    Write-Host ""
 }
 
 function Test-ClaudeCode {
