@@ -582,10 +582,12 @@ This project is built on the shoulders of giants. We gratefully acknowledge:
 
 ---
 
-🧠 **Cognitive User Simulation**
+🧠 **[Cognitive User Simulation](https://github.com/HighMark-31/Cognitive-User-Simulation)**
 > Multi-agent analysis and coordination optimization
 
 *Inspired our multi-AI brainstorming and consultation patterns*
+
+[View on GitHub →](https://github.com/HighMark-31/Cognitive-User-Simulation)
 
 ---
 
