@@ -1,0 +1,24 @@
+{
+  "identifier": "fs-full",
+  "description": "Full file system access - use with caution",
+  "windows": ["main"],
+  "permissions": [
+    "fs:read-file",
+    "fs:write-file",
+    "fs:read-dir",
+    "fs:copy-file",
+    "fs:remove",
+    "fs:rename",
+    "fs:exists",
+    "fs:scope:read-file",
+    "fs:scope:write-file",
+    "fs:scope:read-dir",
+    "fs:scope:copy-file",
+    "fs:scope:remove",
+    "fs:scope:rename",
+    "fs:scope:exists",
+    "path:default",
+    "path:resolve",
+    "path:resolve-directory"
+  ]
+}

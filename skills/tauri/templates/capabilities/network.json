@@ -1,0 +1,21 @@
+{
+  "identifier": "network-full",
+  "description": "Full network access capabilities",
+  "windows": ["main"],
+  "permissions": [
+    "http:default",
+    "http:allow-fetch",
+    "http:allow-fetch-cancel",
+    "http:allow-fetch-read-body",
+    "http:allow-fetch-send",
+    "http:allow-request",
+    "http:allow-fetch-delete",
+    "http:allow-fetch-post",
+    "http:allow-fetch-put",
+    "http:allow-fetch-patch",
+    "http:allow-fetch-head",
+    "http:allow-fetch-options",
+    "http:allow-fetch-connect",
+    "http:allow-fetch-trace"
+  ]
+}
