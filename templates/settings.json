@@ -1,0 +1,28 @@
+{
+  "cursorFormatting": "compact",
+  "inlineChatPreview": "compact",
+  "ensureConsistency": true,
+  "experimentalFeatures": {
+    "contextMenu": true,
+    "debugTools": true
+  },
+  "permissions": {},
+  "skills": {
+    "autoLoad": [
+      "always-use-superpowers",
+      "auto-superpowers"
+    ],
+    "priority": {
+      "always-use-superpowers": 9999
+    }
+  },
+  "hooks": {
+    "session-start": [
+      "session-start-superpowers.sh"
+    ],
+    "user-prompt": [
+      "qwen-consult.sh",
+      "ralph-auto-trigger.sh"
+    ]
+  }
+}

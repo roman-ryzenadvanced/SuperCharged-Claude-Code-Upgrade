@@ -1,0 +1,9 @@
+{
+  "name": "rust-analyzer-lsp",
+  "version": "1.0.0",
+  "description": "Rust language support via LSP",
+  "type": "lsp",
+  "language": "rust",
+  "capabilities": ["definition", "references", "hover", "completion"],
+  "install": "rust-analyzer"
+}

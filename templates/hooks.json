@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "session-start": [
+      {
+        "file": "session-start-superpowers.sh",
+        "enabled": true,
+        "description": "Auto-inject superpowers context on session start"
+      }
+    ],
+    "session-end": [],
+    "user-prompt": [
+      {
+        "file": "qwen-consult.sh",
+        "enabled": true,
+        "description": "Qwen AI consultation on complex tasks"
+      },
+      {
+        "file": "ralph-auto-trigger.sh",
+        "enabled": false,
+        "description": "Auto-trigger Ralph for autonomous iteration"
+      },
+      {
+        "file": "consult-qwen.sh",
+        "enabled": true,
+        "description": "Qwen consultation wrapper"
+      }
+    ],
+    "tool-use": [],
+    "response": []
+  },
+  "environment": {
+    "RALPH_AGENT": "claude",
+    "RALPH_MAX_ITERATIONS": "100",
+    "RALPH_MAX_RUNTIME": "14400",
+    "QWEN_CONSULT_MODE": "delegate",
+    "QWEN_MODEL": "qwen-coder-plus",
+    "QWEN_MAX_ITERATIONS": "3",
+    "AUTO_SUPERPOWERS": "true"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "marketplaces": {
+    "obra/superpowers-marketplace": "https://github.com/obra/superpowers-marketplace"
+  },
+  "plugins": {
+    "sources": [
+      "https://github.com/anthropics/claude-code-plugins"
+    ]
+  },
+  "agents": {
+    "syncOnStartup": true,
+    "sources": [
+      {
+        "url": "https://github.com/anthropics/anthropic-agents",
+        "branch": "main",
+        "enabled": true
+      },
+      {
+        "url": "https://github.com/contains-cafe/studio-agents",
+        "branch": "main",
+        "enabled": true
+      }
+    ]
+  }
+}

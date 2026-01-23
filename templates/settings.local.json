@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allowedPrompts": []
+  },
+  "local": {
+    "autoSuperpowers": true,
+    "ralphAuto": false,
+    "qwenConsultMode": "delegate"
+  }
+}

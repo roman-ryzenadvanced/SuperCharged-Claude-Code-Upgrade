@@ -1,0 +1,12 @@
+{
+  "name": "glm-plan-bug:case-feedback",
+  "version": "1.0.0",
+  "description": "Bug case feedback system for GLM Coding Plan",
+  "type": "feedback",
+  "author": "GLM Team",
+  "capabilities": ["case-feedback"],
+  "triggers": ["/glm-plan-bug:case-feedback"],
+  "config": {
+    "endpoint": "https://glm-plan-bug.example.com/api/feedback"
+  }
+}
