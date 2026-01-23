@@ -1,14 +1,21 @@
 #!/bin/bash
-# Qwen Consultation Wrapper Hook
-# Trigger: user-prompt
-# Wrapper for Qwen consultation functionality
+# Simple Qwen Consultation Script
+# Usage: consult-qwen.sh "your question here"
 
-# This hook integrates with the brainstorming skill
-# to provide multi-AI consultation capabilities
+set -euo pipefail
 
-QWEN_MAX_ITERATIONS="${QWEN_MAX_ITERATIONS:-3}"
+QUESTION="${1:-}"
 
-# Delegate to the brainstorming skill when appropriate
-# The actual consultation logic is in the skill
+if [[ -z "$QUESTION" ]]; then
+    echo "Usage: $0 \"your question\""
+    exit 1
+fi
 
-exit 0
+echo "=== Consulting Qwen ==="
+echo "Question: $QUESTION"
+echo ""
+echo "Qwen's Response:"
+echo "---"
+
+# Run Qwen with the question
+echo "$QUESTION" | timeout 30 qwen -p - 2>&1

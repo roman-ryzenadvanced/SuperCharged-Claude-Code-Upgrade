@@ -1,28 +1,15 @@
 {
-  "cursorFormatting": "compact",
-  "inlineChatPreview": "compact",
-  "ensureConsistency": true,
-  "experimentalFeatures": {
-    "contextMenu": true,
-    "debugTools": true
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "020f54a283144bfea9f182f2f2e37d9c.PsqKSA7AFIfKuaEl",
+    "ANTHROPIC_BASE_URL": "https://api.z.ai/api/anthropic",
+    "API_TIMEOUT_MS": "3000000",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "ANTHROPIC_MODEL": "glm-4.7"
   },
-  "permissions": {},
-  "skills": {
-    "autoLoad": [
-      "always-use-superpowers",
-      "auto-superpowers"
-    ],
-    "priority": {
-      "always-use-superpowers": 9999
-    }
-  },
-  "hooks": {
-    "session-start": [
-      "session-start-superpowers.sh"
-    ],
-    "user-prompt": [
-      "qwen-consult.sh",
-      "ralph-auto-trigger.sh"
-    ]
+  "enabledPlugins": {
+    "glm-plan-bug@zai-coding-plugins": true,
+    "glm-plan-usage@zai-coding-plugins": true,
+    "superpowers@superpowers-marketplace": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
   }
 }
