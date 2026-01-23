@@ -1,9 +1,9 @@
 ---
 name: cognitive-planner
 description: "Autonomous task planning and action selection for Claude Code. Analyzes context, breaks down complex tasks, selects optimal execution strategies, and coordinates with other skills like Superpowers."
-
 version: "1.0.0"
 author: "Adapted from HighMark-31/Cognitive-User-Simulation"
+---
 
 # COGNITIVE PLANNER SKILL
 

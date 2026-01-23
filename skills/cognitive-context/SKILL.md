@@ -1,9 +1,9 @@
 ---
 name: cognitive-context
 description: "Enhanced context awareness for Claude Code. Detects language, adapts to user expertise level, understands project context, and provides personalized responses."
-
 version: "1.0.0"
 author: "Adapted from HighMark-31/Cognitive-User-Simulation"
+---
 
 # COGNITIVE CONTEXT SKILL
 

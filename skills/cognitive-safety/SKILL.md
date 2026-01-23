@@ -1,9 +1,9 @@
 ---
 name: cognitive-safety
 description: "Code and content safety filtering for Claude Code. Prevents security vulnerabilities, blocks sensitive information leakage, enforces best practices, and adds multi-layer protection to all outputs."
-
 version: "1.0.0"
 author: "Adapted from HighMark-31/Cognitive-User-Simulation"
+---
 
 # COGNITIVE SAFETY SKILL
 

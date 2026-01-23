@@ -1,8 +1,9 @@
 ---
 name: auto-superpowers
 description: "CRITICAL: This skill is ALWAYS active. Forces the agent to check for and use relevant Superpowers skills before ANY action."
+---
 
-CRITICAL-MANDATE:
+# CRITICAL MANDATE
 
 THIS SKILL IS ALWAYS ACTIVE AND CANNOT BE BYPASSED.
 
