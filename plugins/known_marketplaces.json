@@ -1,0 +1,26 @@
+{
+    "claude-plugins-official": {
+        "source": {
+            "source": "github",
+            "repo": "anthropics\/claude-plugins-official"
+        },
+        "installLocation": "\/home\/uroma\/.claude\/plugins\/marketplaces\/claude-plugins-official",
+        "lastUpdated": "2026-01-13T18:41:30.927Z"
+    },
+    "zai-coding-plugins": {
+        "source": {
+            "source": "directory",
+            "path": "\/home\/uroma\/.npm\/_npx\/2f024689b4d0d3b0\/node_modules\/@z_ai\/coding-helper\/zai-coding-plugins"
+        },
+        "installLocation": "\/home\/uroma\/.npm\/_npx\/2f024689b4d0d3b0\/node_modules\/@z_ai\/coding-helper\/zai-coding-plugins",
+        "lastUpdated": "2026-01-13T18:41:34.951Z"
+    },
+    "design-plugins": {
+        "source": {
+            "source": "directory",
+            "path": "\/home\/uroma\/.claude\/plugins\/marketplaces\/design-plugins"
+        },
+        "installLocation": "\/home\/uroma\/.claude\/plugins\/marketplaces\/design-plugins",
+        "lastUpdated": "2026-01-18T15:55:04+00:00"
+    }
+}

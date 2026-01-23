@@ -1,0 +1,49 @@
+{
+  "skills": [
+    {
+      "name": "wordpress-ai-title-generation",
+      "triggers": [
+        "generate title",
+        "create title",
+        "title suggestions",
+        "optimize title",
+        "seo title",
+        "headline",
+        "wordpress post title"
+      ]
+    },
+    {
+      "name": "wordpress-ai-image-generation",
+      "triggers": [
+        "generate image",
+        "create image",
+        "featured image",
+        "ai image",
+        "dall-e",
+        "image prompt",
+        "wordpress image"
+      ]
+    },
+    {
+      "name": "wordpress-ai-summarization",
+      "triggers": [
+        "summarize",
+        "create excerpt",
+        "generate excerpt",
+        "meta description",
+        "executive summary",
+        "content summary"
+      ]
+    },
+    {
+      "name": "wordpress-ai-designer",
+      "triggers": [
+        "wordpress design",
+        "create wordpress post",
+        "wordpress article",
+        "wordpress content",
+        "design wordpress"
+      ]
+    }
+  ]
+}

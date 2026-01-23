@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run content:*)",
+      "Bash(npm run build:*)",
+      "Bash(grep:*)",
+      "Bash(find:*)",
+      "Bash(for:*)",
+      "Bash(do sed:*)",
+      "Bash(done)",
+      "Bash(python3:*)",
+      "Bash(while read f)",
+      "Bash(do echo \"$f%-* $f\")",
+      "Bash(ls:*)",
+      "Bash(node:*)",
+      "Bash(pm2 delete:*)",
+      "Bash(pm2 start npm:*)",
+      "Bash(pm2 save:*)"
+    ]
+  }
+}
