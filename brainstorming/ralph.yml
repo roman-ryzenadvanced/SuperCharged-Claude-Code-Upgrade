@@ -1,0 +1,9 @@
+adapters:
+  claude:
+    enabled: true
+    timeout: 300
+agent: claude
+max_iterations: 100
+max_runtime: 14400
+prompt_file: PROMPT.md
+verbose: true
