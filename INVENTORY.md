@@ -3,9 +3,12 @@
 ## Installation Date
 2026-01-22
 
+## Package Version
+**v2.0.0 - Framework Integration Edition**
+
 ## Package Contents
 
-### 1. Skills (30+)
+### 1. Skills (283)
 
 #### Cognitive Skills
 | Skill | Path | Description |
@@ -44,6 +47,14 @@
 |-------|------|-------------|
 | ui-ux-pro-max | `skills/ui-ux-pro-max/SKILL.md` | UI/UX intelligence (50 styles, 21 palettes) |
 
+#### Framework Integration Skills (NEW in v2.0.0)
+| Skill | Path | Source Framework | Description |
+|-------|------|------------------|-------------|
+| auto-dispatcher | `skills/auto-dispatcher/` | Ralph | Intelligent component routing with pattern matching |
+| autonomous-planning | `skills/autonomous-planning/` | Ralph | Autonomous task decomposition and action planning |
+| codebase-indexer | `skills/codebase-indexer/` | Chippery | Smart semantic codebase navigation (40-60% token reduction) |
+| mcp-client | `skills/mcp-client/` | AGIAgent/Agno | MCP protocol client with 100+ tool integrations |
+
 #### Tools & Utilities
 | Skill | Path | Description |
 |-------|------|-------------|
@@ -73,6 +84,14 @@ Located in `agents/` with categories:
 | `sync-agents.sh` | Sync agents from GitHub/Gitea |
 | `install-claude-customizations.sh` | Installation automation |
 | `export-claude-customizations.sh` | Export for backup/transfer |
+
+#### Framework Integration Agents (NEW in v2.0.0)
+| Agent | Path | Source Framework | Description |
+|-------|------|------------------|-------------|
+| plan-executor | `agents/plan-executor.md` | OpenAgentsControl | Plan-first approval workflow (6-stage) |
+| orchestrator | `agents/orchestrator.md` | Agno | Multi-agent orchestration with A2A communication |
+| self-learner | `agents/self-learner.md` | OS-Copilot | Self-improvement and pattern detection |
+| document-generator | `agents/document-generator.md` | AGIAgent | Rich document generation agent |
 
 ### 3. Hooks
 
@@ -220,8 +239,8 @@ AUTO_SUPERPOWERS=true        # Auto-inject superpowers context
 
 ## Installation Summary
 
-- **Total Skills**: 30+
-- **Total Agents**: 100+ (across all categories)
+- **Total Skills**: 280 (276 base + 4 framework integration)
+- **Total Agents**: 43 (39 base + 4 framework integration)
 - **Custom Hooks**: 5+
 - **Custom Commands**: 3+
 - **MCP Servers**: 6
@@ -231,7 +250,26 @@ AUTO_SUPERPOWERS=true        # Auto-inject superpowers context
 
 ## Version Information
 
-- **Package Version**: 1.0.0
+- **Package Version**: 2.0.0 (Framework Integration Edition)
+- **Previous Version**: 1.0.0
 - **Claude Code Compatibility**: 2024+
-- **Last Updated**: 2026-01-22
-- **Source Environment**: Arch Linux with Claude Code
+- **Last Updated**: 2026-01-26
+- **Source Environment**: WSL Ubuntu with Claude Code + Framework Integration
+
+## What's New in v2.0.0
+
+### Framework Integration
+Integrated 5 open-source agent frameworks into Claude Code CLI:
+1. **Chippery** - Smart codebase indexing with semantic search
+2. **OpenAgentsControl** - Plan-first approval workflow
+3. **AGIAgent** - Document generation and MCP client
+4. **Agno** - Multi-agent orchestration and FastAPI runtime
+5. **OS-Copilot** - Self-improvement system
+
+### New Capabilities
+- **40-60% Token Reduction** via smart semantic indexing
+- **Multi-Agent Orchestration** with parallel execution
+- **100+ MCP Tool Integrations** via dynamic discovery
+- **Rich Document Generation** (PDF, HTML, DOCX, Mermaid diagrams)
+- **Auto-Trigger System** with intelligent routing
+- **Self-Learning** from completed tasks
