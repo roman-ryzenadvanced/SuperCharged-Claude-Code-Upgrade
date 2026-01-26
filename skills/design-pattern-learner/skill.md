@@ -370,6 +370,13 @@ python3 skills/design-pattern-learner/scripts/generate.py --source "pattern.json
 - Patterns extracted
 - Implementation success rate
 
+**Pre-Studied Patterns:** `~/.claude/skills/design-pattern-learner/data/ivan-fioravanti-patterns.md`
+- Complete pattern database from Ivan Fioravanti's web design gists
+- Includes: Luxury Travel, Sports Car, Animation patterns
+- Ready-to-use component templates
+- Design tokens, typography, effects
+- Animation patterns with code examples
+
 ## Performance
 
 **Typical analysis time:**
