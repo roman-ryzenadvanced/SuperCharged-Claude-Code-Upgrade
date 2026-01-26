@@ -1,6 +1,8 @@
 # Codebase Indexer
 
-**Auto-invoke:** When user asks about codebase structure, wants to find files by concept, or needs semantic search through code.
+**Status:** 🟢 **ALWAYS ACTIVE** - This skill runs automatically before ALL code-related tasks
+
+**Auto-invoke:** When user asks about codebase structure, wants to find files by concept, or needs semantic search through code. **ALWAYS RUNS FIRST for any code work.**
 
 **Description:**
 Smart codebase navigation system using semantic embeddings and token-efficient indexing. Enables concept-to-file mapping without reading entire codebase.

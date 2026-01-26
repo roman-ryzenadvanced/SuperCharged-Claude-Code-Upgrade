@@ -56,6 +56,13 @@ You MUST:
 - Use before: Any design work, HTML/CSS, component creation, layouts
 - Priority: HIGH for any UI/UX work
 
+#### 5. codebase-indexer (ALWAYS ACTIVE)
+**When to use:** EVERY TASK involving code navigation, file searches, codebase understanding
+- **ALWAYS RUN THIS FIRST** before any code-related task
+- Use for: Finding files, understanding code structure, semantic search, 40-60% token reduction
+- Priority: CRITICAL - Runs automatically on ALL code tasks
+- Benefit: Drastically reduces token usage and provides intelligent code context
+
 ### Auto-Trigger Conditions:
 
 The `always-use-superpowers` skill should automatically trigger when:
@@ -69,6 +76,9 @@ The `always-use-superpowers` skill should automatically trigger when:
 ```
 User sends message
     ↓
+Check: Is this code-related work?
+    ↓ YES → Invoke codebase-indexer (ALWAYS)
+    ↓ NO
 Check: Is this UI/UX work?
     ↓ YES → Invoke ui-ux-pro-max
     ↓ NO
