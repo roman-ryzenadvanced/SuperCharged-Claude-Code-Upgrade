@@ -1,59 +1,40 @@
-# Claude Code SuperCharge - Git Ignore
-
-# API Keys and Secrets
+# Sensitive data and credentials
+.env
+.env.*
 *.key
 *.pem
-.env
-.env.local
-.env.*.local
-api_keys.txt
-secrets.txt
+*.secret
+credentials.json
+config.local.json
+settings.local.json
 
-# User-specific data
-*.jsonl
-history.jsonl
-stats-cache.json
+# User-specific paths (replace with placeholders)
+# /home/roman -> ~/.claude or ~/user
 
-# Session data
+# Chat logs and conversation history
+*.chat
+*.conversation
+*.transcript
+chat-logs/
+conversations/
 sessions/
-session-env/
-shell-snapshots/
-paste-cache/
-file-history/
-todos/
-plans/
-projects/
-debug/
+
+# API keys and tokens
+api-keys.txt
+secrets.txt
+tokens.txt
+
+# Claude Code CLI local data
+.claude/local/
+.claude/cache/
+.claude/logs/
 
 # Temporary files
 *.tmp
+*.temp
 *.bak
-*.swp
 *~
-.ralph/
 
-# IDE
-.vscode/
-.idea/
-*.iml
-
-# OS
+# OS files
 .DS_Store
 Thumbs.db
-
-# Node modules
-node_modules/
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-.venv/
-venv/
-
-# Backup files
-*.backup
-*~
-
-# Logs
-*.log
