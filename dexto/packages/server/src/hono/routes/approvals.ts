@@ -1,0 +1,213 @@
+import { OpenAPIHono, createRoute, z } from '@hono/zod-openapi';
+import { type DextoAgent, DenialReason, ApprovalStatus, ApprovalError } from '@dexto/core';
+import type { ApprovalCoordinator } from '../../approval/approval-coordinator.js';
+import type { Context } from 'hono';
+type GetAgentFn = (ctx: Context) => DextoAgent | Promise<DextoAgent>;
+
+const ApprovalBodySchema = z
+    .object({
+        status: z
+            .enum([ApprovalStatus.APPROVED, ApprovalStatus.DENIED])
+            .describe('The user decision'),
+        formData: z
+            .record(z.unknown())
+            .optional()
+            .describe('Optional form data provided by the user (for elicitation)'),
+        rememberChoice: z
+            .boolean()
+            .optional()
+            .describe('Whether to remember this choice for future requests'),
+    })
+    .describe('Request body for submitting an approval decision');
+
+const ApprovalResponseSchema = z
+    .object({
+        ok: z.boolean().describe('Whether the approval was successfully processed'),
+        approvalId: z.string().describe('The ID of the processed approval'),
+        status: z
+            .enum([ApprovalStatus.APPROVED, ApprovalStatus.DENIED])
+            .describe('The final status'),
+    })
+    .describe('Response after processing approval');
+
+const PendingApprovalSchema = z
+    .object({
+        approvalId: z.string().describe('The unique ID of the approval request'),
+        type: z.string().describe('The type of approval (tool_confirmation, elicitation, etc.)'),
+        sessionId: z.string().optional().describe('The session ID if applicable'),
+        timeout: z.number().optional().describe('Timeout in milliseconds'),
+        timestamp: z.string().describe('ISO timestamp when the request was created'),
+        metadata: z.record(z.unknown()).describe('Type-specific metadata'),
+    })
+    .describe('A pending approval request');
+
+const PendingApprovalsResponseSchema = z
+    .object({
+        ok: z.literal(true).describe('Success indicator'),
+        approvals: z.array(PendingApprovalSchema).describe('List of pending approval requests'),
+    })
+    .describe('Response containing pending approval requests');
+
+export function createApprovalsRouter(
+    getAgent: GetAgentFn,
+    approvalCoordinator?: ApprovalCoordinator
+) {
+    const app = new OpenAPIHono();
+
+    // GET /approvals - Fetch pending approval requests
+    // Useful for restoring UI state after page refresh
+    const getPendingApprovalsRoute = createRoute({
+        method: 'get',
+        path: '/approvals',
+        summary: 'Get Pending Approvals',
+        description:
+            'Fetch all pending approval requests for a session. Use this to restore UI state after page refresh.',
+        tags: ['approvals'],
+        request: {
+            query: z.object({
+                sessionId: z.string().describe('The session ID to fetch pending approvals for'),
+            }),
+        },
+        responses: {
+            200: {
+                description: 'List of pending approval requests',
+                content: {
+                    'application/json': {
+                        schema: PendingApprovalsResponseSchema,
+                    },
+                },
+            },
+        },
+    });
+
+    // TODO: Consider adding auth & idempotency for production deployments
+    // See: https://github.com/truffle-ai/dexto/pull/450#discussion_r2545039760
+    // - Auth: Open-source framework should allow flexible auth (reverse proxy, API gateway, etc.)
+    // - Idempotency: Already documented in schema; platform can add tracking separately
+    const submitApprovalRoute = createRoute({
+        method: 'post',
+        path: '/approvals/{approvalId}',
+        summary: 'Submit Approval Decision',
+        description: 'Submit a user decision for a pending approval request',
+        tags: ['approvals'],
+        request: {
+            params: z.object({
+                approvalId: z.string().describe('The ID of the approval request'),
+            }),
+            body: {
+                content: { 'application/json': { schema: ApprovalBodySchema } },
+            },
+            headers: z.object({
+                'Idempotency-Key': z
+                    .string()
+                    .optional()
+                    .describe('Optional key to ensure idempotent processing'),
+            }),
+        },
+        responses: {
+            200: {
+                description: 'Approval processed successfully',
+                content: {
+                    'application/json': {
+                        schema: ApprovalResponseSchema,
+                    },
+                },
+            },
+            404: {
+                description: 'Approval request not found or expired',
+            },
+            400: {
+                description: 'Validation error',
+            },
+            503: {
+                description:
+                    'Approval coordinator unavailable (server not initialized for approvals)',
+            },
+        },
+    });
+
+    return app
+        .openapi(getPendingApprovalsRoute, async (ctx) => {
+            const agent = await getAgent(ctx);
+            const { sessionId } = ctx.req.valid('query');
+
+            agent.logger.debug(`Fetching pending approvals for session ${sessionId}`);
+
+            // Get all pending approval IDs from the approval manager
+            const pendingIds = agent.services.approvalManager.getPendingApprovals();
+
+            // For now, return basic approval info
+            // Full metadata would require storing approval requests in the coordinator
+            const approvals = pendingIds.map((approvalId) => ({
+                approvalId,
+                type: 'tool_confirmation', // Default type
+                sessionId,
+                timestamp: new Date().toISOString(),
+                metadata: {},
+            }));
+
+            return ctx.json({
+                ok: true as const,
+                approvals,
+            });
+        })
+        .openapi(submitApprovalRoute, async (ctx) => {
+            const agent = await getAgent(ctx);
+            const { approvalId } = ctx.req.valid('param');
+            const { status, formData, rememberChoice } = ctx.req.valid('json');
+
+            agent.logger.info(`Received approval decision for ${approvalId}: ${status}`);
+
+            if (!approvalCoordinator) {
+                agent.logger.error('ApprovalCoordinator not available');
+                return ctx.json({ ok: false as const, approvalId, status }, 503);
+            }
+
+            // Validate that the approval exists
+            const pendingApprovals = agent.services.approvalManager.getPendingApprovals();
+            if (!pendingApprovals.includes(approvalId)) {
+                throw ApprovalError.notFound(approvalId);
+            }
+
+            try {
+                // Build data object for approved requests
+                const data: Record<string, unknown> = {};
+                if (status === ApprovalStatus.APPROVED) {
+                    if (formData !== undefined) {
+                        data.formData = formData;
+                    }
+                    if (rememberChoice !== undefined) {
+                        data.rememberChoice = rememberChoice;
+                    }
+                }
+
+                // Construct response payload
+                // Get sessionId from coordinator's mapping (stored when request was emitted)
+                const sessionId = approvalCoordinator.getSessionId(approvalId);
+                const responsePayload = {
+                    approvalId,
+                    status,
+                    sessionId, // Attach sessionId for SSE routing to correct client streams
+                    ...(status === ApprovalStatus.DENIED
+                        ? {
+                              reason: DenialReason.USER_DENIED,
+                              message: 'User denied the request via API',
+                          }
+                        : {}),
+                    ...(Object.keys(data).length > 0 ? { data } : {}),
+                };
+
+                // Emit via approval coordinator which ManualApprovalHandler listens to
+                approvalCoordinator.emitResponse(responsePayload);
+
+                return ctx.json({
+                    ok: true,
+                    approvalId,
+                    status,
+                });
+            } catch (error) {
+                agent.logger.error('Error processing approval', { approvalId, error });
+                return ctx.json({ ok: false as const, approvalId, status }, 500);
+            }
+        });
+}

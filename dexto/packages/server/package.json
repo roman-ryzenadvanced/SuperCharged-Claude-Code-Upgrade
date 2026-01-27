@@ -1,0 +1,60 @@
+{
+  "name": "@dexto/server",
+  "version": "1.5.6",
+  "private": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./hono": {
+      "types": "./dist/hono/index.d.ts",
+      "import": "./dist/hono/index.js",
+      "require": "./dist/hono/index.cjs"
+    },
+    "./hono/node": {
+      "types": "./dist/hono/node/index.d.ts",
+      "import": "./dist/hono/node/index.js",
+      "require": "./dist/hono/node/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@dexto/agent-management": "workspace:*",
+    "@dexto/core": "workspace:*",
+    "@dexto/image-local": "workspace:*",
+    "@hono/node-server": "1.19.5",
+    "@hono/zod-openapi": "^0.19.1",
+    "hono": "^4.6.8",
+    "ws": "^8.18.1",
+    "yaml": "^2.7.1",
+    "@modelcontextprotocol/sdk": "^1.25.2"
+  },
+  "scripts": {
+    "build": "cross-env NODE_OPTIONS='--max-old-space-size=8192' tsup && cross-env NODE_OPTIONS='--max-old-space-size=8192' tsc -p tsconfig.json --emitDeclarationOnly",
+    "dev": "tsup --watch",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
+    "lint": "eslint . --ext .ts",
+    "test": "vitest run"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "devDependencies": {
+    "@types/ws": "^8.5.11",
+    "zod": "^3.25.0"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.0"
+  }
+}

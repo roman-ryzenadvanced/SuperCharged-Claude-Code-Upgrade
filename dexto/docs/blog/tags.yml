@@ -1,0 +1,24 @@
+ai-agents:
+  label: AI Agents
+  permalink: /ai-agents
+  description: Posts about AI agents and autonomous systems
+
+llm-workflows:
+  label: LLM Workflows
+  permalink: /llm-workflows
+  description: Posts about Large Language Model workflows and automation
+
+llm:
+  label: LLM
+  permalink: /llm
+  description: Posts about Large Language Models
+
+autonomous-ai:
+  label: Autonomous AI
+  permalink: /autonomous-ai
+  description: Posts about autonomous AI systems and automation
+
+dexto:
+  label: Dexto
+  permalink: /dexto
+  description: Posts about the Dexto open-source AI agent runtime
