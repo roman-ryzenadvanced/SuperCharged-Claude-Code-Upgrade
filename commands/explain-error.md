@@ -1,0 +1,1 @@
+/home/roman/.claude/skills/plugins/marketplaces/claude-plugins-official/external_plugins/stripe/commands/explain-error.md

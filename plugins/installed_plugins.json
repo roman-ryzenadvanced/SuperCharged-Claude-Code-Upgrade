@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "plugins": {
+    "superpowers@superpowers": {
+      "version": "4.0.3",
+      "installedAt": "2026-01-17T22:30:00.000Z",
+      "lastUpdated": "2026-01-17T22:30:00.000Z",
+      "installPath": "/home/roman/.claude/plugins/cache/superpowers/superpowers/4.0.3"
+    },
+    "claude-mem@thedotmack": {
+      "version": "9.0.7",
+      "installedAt": "2026-01-25T22:50:00.000Z",
+      "lastUpdated": "2026-01-25T22:50:00.000Z",
+      "installPath": "/home/roman/.claude/plugins/cache/thedotmack/claude-mem"
+    }
+  }
+}

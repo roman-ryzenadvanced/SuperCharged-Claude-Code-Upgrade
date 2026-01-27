@@ -1,0 +1,1 @@
+/home/roman/.claude/skills/plugins/marketplaces/design-plugins/design-and-refine/commands/cleanup.md

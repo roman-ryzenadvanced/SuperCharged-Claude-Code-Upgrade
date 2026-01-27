@@ -1,0 +1,1 @@
+/home/roman/.claude/skills/plugins/marketplaces/claude-plugins-official/plugins/hookify/commands/list.md

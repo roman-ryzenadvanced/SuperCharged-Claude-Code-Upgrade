@@ -1,0 +1,1 @@
+/home/roman/.claude/skills/plugins/marketplaces/claude-plugins-official/plugins/commit-commands/commands/commit.md

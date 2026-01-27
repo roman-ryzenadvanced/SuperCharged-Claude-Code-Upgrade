@@ -15,7 +15,7 @@ from pathlib import Path
 # Add current directory to path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from ralph_agent_integration import RalphAgentIntegration, create_selection_request
+from ralph_agent_integration import RalphAgentIntegration
 from meta_agent_orchestrator import MetaAgent
 
 

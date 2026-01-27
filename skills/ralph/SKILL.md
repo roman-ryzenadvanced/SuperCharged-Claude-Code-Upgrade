@@ -116,6 +116,6 @@ Press `Ctrl+C` to stop. Ralph saves progress and can be resumed later.
 
 ## Technical Details
 
-- Wrapper: `/home/uroma/obsidian-web-interface/bin/ralphloop`
-- Integration: `/home/uroma/.claude/skills/brainstorming/ralph-integration.py`
+- Wrapper: `~/.claude/skills/bin/ralphloop`
+- Integration: `~/.claude/skills/brainstorming/ralph-integration.py`
 - Ralph Orchestrator: https://github.com/mikeyobrien/ralph-orchestrator

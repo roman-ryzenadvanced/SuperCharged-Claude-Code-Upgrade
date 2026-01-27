@@ -1,0 +1,1 @@
+/home/roman/.claude/skills/plugins/claude-delegator/commands/uninstall.md

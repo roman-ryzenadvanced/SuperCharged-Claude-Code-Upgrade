@@ -1,0 +1,1 @@
+/home/roman/.claude/skills/plugins/claude-code-safety-net/commands/verify-custom-rules.md

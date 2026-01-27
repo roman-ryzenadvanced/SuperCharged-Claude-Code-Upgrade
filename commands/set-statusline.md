@@ -1,0 +1,1 @@
+/home/roman/.claude/skills/plugins/claude-code-safety-net/commands/set-statusline.md

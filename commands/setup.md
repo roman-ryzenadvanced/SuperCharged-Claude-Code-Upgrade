@@ -1,0 +1,1 @@
+/home/roman/.claude/skills/plugins/claude-hud/commands/setup.md
