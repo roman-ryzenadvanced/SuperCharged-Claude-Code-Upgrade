@@ -1,8 +1,9 @@
 ---
-description: "Analyze and reproduce bugs using Prometheus bug analyzer agent with context retrieval and reproduction steps"
+description: "Prometheus Bug Analyzer - Bug analysis and reproduction"
+disable-model-invocation: true
 ---
 
-Invoke the Prometheus Bug Analyzer to investigate and reproduce the reported bug.
+Use Prometheus Bug Analyzer to investigate and fix bugs.
 
 **Task:**
 {{USER_MESSAGE}}

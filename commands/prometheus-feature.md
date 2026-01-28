@@ -1,8 +1,9 @@
 ---
-description: "Analyze feature requests and create implementation plans using Prometheus feature analyzer agent"
+description: "Prometheus Feature Analyzer - Feature planning and implementation"
+disable-model-invocation: true
 ---
 
-Invoke the Prometheus Feature Analyzer to analyze and plan the feature implementation.
+Use Prometheus Feature Analyzer to plan features.
 
 **Task:**
 {{USER_MESSAGE}}
