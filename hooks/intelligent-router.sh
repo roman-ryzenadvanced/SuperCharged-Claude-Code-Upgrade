@@ -13,16 +13,9 @@ detect_agent() {
     local best_agent=""
     local best_score=0
     local confidence=""
-    
-    # Clawd patterns - autonomous execution
-    if echo "$prompt" | grep -qiE "(autonomous|automatically|on its own|without supervision|delegate|handle this)"; then
-        best_agent="clawd"
-        best_score=90
-        confidence="high"
-    fi
-    
+
     # Ralph patterns - architecture/design
-    if echo "$prompt" | grep -qiE "(architecture|design system|microservices|system design|plan.*implementation|from scratch|build.*complete|end to end)"; then
+    if echo "$prompt" | grep -qiE "(architecture|design system|microservices|system design|plan.*implementation|from scratch|build.*complete|end to end|autonomous|automatically)"; then
         if [ $best_score -lt 85 ]; then
             best_agent="ralph"
             best_score=85
@@ -153,9 +146,6 @@ CONFIDENCE=$(echo "$RESULT" | grep "^CONFIDENCE:" | cut -d: -f2)
 # Only suggest if confidence is high enough
 if [ "$AGENT" != "none" ] && [ "$SCORE" -ge 70 ]; then
     case "$AGENT" in
-        clawd)
-            echo "💡 **Tip:** This task looks suitable for autonomous execution. Consider using: \`/clawd \"$PROMPT\"\`"
-            ;;
         ralph)
             echo "💡 **Tip:** This is a complex architecture task. Ralph can help: \`/ralph \"$PROMPT\"\`"
             ;;

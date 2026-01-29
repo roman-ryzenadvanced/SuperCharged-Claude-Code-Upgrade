@@ -1,6 +1,6 @@
 ---
 name: enhanced-ralph
-description: "Enhanced Ralph with full integration access - Clawd, Prometheus, Dexto agents auto-routing based on task requirements"
+description: "Enhanced Ralph with full integration access - Prometheus, Dexto agents auto-routing based on task requirements"
 ---
 
 # Enhanced Ralph - Universal Agent Orchestrator
@@ -8,10 +8,6 @@ description: "Enhanced Ralph with full integration access - Clawd, Prometheus, D
 Ralph now has access to ALL integrated agents and can automatically route tasks to the best tool for the job.
 
 ## Available Agents
-
-### Autonomous Execution
-- **Clawd** (`/clawd`) - Autonomous task delegation with persistent sessions
-  - Best for: "Do this autonomously", "Handle this automatically"
 
 ### Architecture & Design
 - **Ralph** (`/ralph`) - System design and complex implementation planning
